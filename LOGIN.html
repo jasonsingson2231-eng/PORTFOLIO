@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Login System</title>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+
+        <label>Username:</label>
+        <input type="text" id="username">
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password">
+        <br><br>
+
+        <button type="submit" id="loginBtn">Login</button>
+
+        <p id="error"></p>
+        <p id="attempts">Attempts left: 3</p>
+
+    </form>
+
+    <script>
+        const validUsername = "admin";
+        const validPassword = "12345";
+
+        let attempts = 0;
+        const maxAttempts = 3;
+
+        const loginForm = document.getElementById("loginForm");
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+        const loginBtn = document.getElementById("loginBtn");
+        const error = document.getElementById("error");
+        const attemptsDisplay = document.getElementById("attempts");
+
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (username.value === validUsername &&
+                password.value === validPassword) {
+
+                error.textContent = "Login successful!";
+                loginBtn.disabled = true;
+
+            } else {
+
+                attempts++;
+
+                error.textContent = "Invalid credentials.";
+
+                let remaining = maxAttempts - attempts;
+
+                attemptsDisplay.textContent = "Attempts left: " + remaining;
+
+                if (attempts === maxAttempts) {
+
+                    loginBtn.disabled = true;
+
+                    error.textContent = "Maximum attempts reached. Login disabled.";
+
+                }
+            }
+
+        });
+    </script>
+
+</body>
+</html>
